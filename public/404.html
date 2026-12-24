@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Echo Box • O Grinch — Natal 2026</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        var lower = path.toLowerCase();
+        var targets = ['/admin', '/tv', '/ranking'];
+        for (var i = 0; i < targets.length; i++) {
+          var t = targets[i];
+          var idx = lower.lastIndexOf(t);
+          if (idx !== -1) {
+            var base = path.slice(0, idx + 1);
+            var route = t === '/ranking' ? '/tv' : t;
+            window.location.replace(window.location.origin + base + '#' + route + search);
+            return;
+          }
+        }
+        if (!hash) {
+          var dir = path.replace(/\/[^/]*$/, '/');
+          window.location.replace(window.location.origin + dir + '#/' + search);
+        }
+      })();
+    </script>
+  </head>
+  <body style="background:#061310;color:#FFF4DB;font-family:system-ui,sans-serif;padding:24px;">
+    Redirecionando…
+  </body>
+</html>

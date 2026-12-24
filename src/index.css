@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-void: #061310;
+  --color-pine: #092d26;
+  --color-pine-light: #114237;
+  --color-obsidian: #09090b;
+  --color-surface: #0d1f1b;
+  --color-elevated: #132c26;
+  --color-gold: #ffd130;
+  --color-gold-bright: #ffe169;
+  --color-crimson: #bc362b;
+  --color-crimson-bright: #e03e32;
+  --color-cream: #fff4db;
+  --color-chalk: #fafafa;
+  --color-concrete: #a8b8b2;
+
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  html {
+    background-color: #061310;
+    color: #fff4db;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+    overscroll-behavior-y: contain;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #061310;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  [role="radio"] {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+.echo-christmas-bg {
+  background-color: #061310;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 209, 48, 0.11), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 100% 100%, rgba(188, 54, 43, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 0% 85%, rgba(9, 45, 38, 0.6), transparent 70%);
+}
+
+@keyframes plate-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rep-bump {
+  0% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gift-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -52px) scale(0.95);
+  }
+}
+
+@keyframes rank-flash-up {
+  0% {
+    background-color: rgba(255, 209, 48, 0.24);
+    transform: translateY(6px);
+  }
+  100% {
+    background-color: transparent;
+    transform: translateY(0);
+  }
+}
+
+@keyframes theft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(224, 62, 50, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(224, 62, 50, 0);
+  }
+}
+
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dramatic-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105vh) rotate(540deg);
+  }
+}
+
+@keyframes countdown-tick {
+  0% {
+    opacity: 0.7;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes go-burst {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.76);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes countdown-ring-drain {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: var(--ring-circumference, 766.55);
+  }
+}
+
+.animate-countdown-tick {
+  animation: countdown-tick 220ms var(--ease-enter) both;
+}
+
+.animate-go-burst {
+  animation: go-burst 280ms var(--ease-pop) both;
+}
+
+.animate-countdown-ring {
+  animation: countdown-ring-drain var(--countdown-duration, 10s) linear forwards;
+}
+
+.animate-plate-enter {
+  animation: plate-enter 260ms var(--ease-enter) both;
+}
+
+.animate-rep-bump {
+  animation: rep-bump 170ms var(--ease-enter) both;
+}
+
+.animate-gift-float {
+  animation: gift-float 750ms var(--ease-enter) forwards;
+}
+
+.animate-rank-up {
+  animation: rank-flash-up 700ms var(--ease-enter) both;
+}
+
+.animate-theft-pulse {
+  animation: theft-pulse 1.8s ease-in-out infinite;
+}
+
+.animate-modal-backdrop {
+  animation: modal-backdrop-in 160ms ease-out both;
+}
+
+.animate-modal-panel {
+  animation: modal-panel-in 220ms var(--ease-enter) both;
+}
+
+.animate-dramatic {
+  animation: dramatic-fade 420ms var(--ease-enter) both;
+}
+
+.animate-confetti {
+  animation: confetti-fall var(--fall-duration, 2.8s) linear var(--fall-delay, 0s) forwards;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
