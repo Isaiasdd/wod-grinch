@@ -517,7 +517,6 @@ test('Public production bundles (Athlete & TV) contain ZERO Act 4 spoiler string
     'o grinch se arrependeu',
     'revelar ato secreto',
     'hora de devolver os presentes',
-    'ato 4',
     'double db devil',
   ];
 

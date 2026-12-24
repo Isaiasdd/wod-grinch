@@ -390,8 +390,14 @@ export function AthleteApp({ mode }: AthleteAppProps) {
         ? Math.max(0, estimatedServerNowMs - Date.parse(myTeam.startedAt))
         : 0;
 
+  const act2Unlocked = myTeam.act1Status === 'completed';
+  const act3Unlocked = myTeam.act2Status === 'completed';
+
   const act2Locked =
-    myTeam.act2Status !== 'pending' || Boolean(bonusStage) || state.phase === 'act2_closed';
+    !act2Unlocked ||
+    myTeam.act2Status !== 'pending' ||
+    Boolean(bonusStage) ||
+    state.phase === 'act2_closed';
 
   return (
     <div className="echo-christmas-bg flex min-h-dvh flex-col text-[#FFF4DB]">
@@ -755,21 +761,27 @@ export function AthleteApp({ mode }: AthleteAppProps) {
               ) : null}
             </article>
 
-            {/* ---- ATO 2: EXPANDABLE CARD FOR WALL BALLS COUNTING + STEAL ---- */}
+            {/* ---- ATO 2: EXPANDABLE CARD FOR WALL BALLS COUNTING + STEAL (Locked until Act 1 done) ---- */}
             <article
+              aria-disabled={!act2Unlocked}
               className={`overflow-hidden rounded-2xl border transition-colors ${
-                myTeam.act2Status === 'completed'
-                  ? 'border-emerald-400/40 bg-emerald-950/35'
-                  : act2Expanded
-                    ? 'border-[#FFD130]/60 bg-[#092D26]/85 shadow-[0_14px_36px_rgba(0,0,0,0.45)]'
-                    : 'border-white/12 bg-[#092D26]/75'
+                !act2Unlocked
+                  ? 'border-white/10 bg-[#092D26]/35 opacity-55'
+                  : myTeam.act2Status === 'completed'
+                    ? 'border-emerald-400/40 bg-emerald-950/35'
+                    : act2Expanded
+                      ? 'border-[#FFD130]/60 bg-[#092D26]/85 shadow-[0_14px_36px_rgba(0,0,0,0.45)]'
+                      : 'border-white/12 bg-[#092D26]/75'
               }`}
             >
               <button
                 type="button"
-                onClick={() => setAct2Expanded((v) => !v)}
-                aria-expanded={act2Expanded}
-                className="flex w-full items-center justify-between gap-3 p-4 text-left"
+                disabled={!act2Unlocked}
+                onClick={() => {
+                  if (act2Unlocked) setAct2Expanded((v) => !v);
+                }}
+                aria-expanded={act2Unlocked ? act2Expanded : false}
+                className="flex w-full items-center justify-between gap-3 p-4 text-left disabled:cursor-not-allowed"
               >
                 <div className="min-w-0">
                   <span className="text-[11px] font-extrabold tracking-wider text-[#FFD130] uppercase">
@@ -779,31 +791,42 @@ export function AthleteApp({ mode }: AthleteAppProps) {
                     Roubando o Natal
                   </h2>
                   <p className="mt-1 text-xs text-[#A8B8B2]">
-                    12 DB Snatches · 40m Farmer Carry · MAX Wall Balls
+                    {act2Unlocked
+                      ? '12 DB Snatches · 40m Farmer Carry · MAX Wall Balls'
+                      : 'Conclua o Ato 1 para liberar'}
                   </p>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2.5">
-                  <div className="text-right tabular-nums">
-                    <p className="font-display text-3xl leading-none font-extrabold text-[#FFD130]">
-                      🎁 {displayAct2Presents}
-                    </p>
-                    <p className="mt-0.5 text-[11px] font-bold text-[#A8B8B2]">
-                      {myTeam.act2Status === 'completed' && myTeam.act2ElapsedMs !== null
-                        ? `✓ ${formatDuration(myTeam.act2ElapsedMs)}`
-                        : `${myTeam.act2Rank}º lugar`}
-                    </p>
-                  </div>
-                  <ChevronDown
-                    className={`h-5 w-5 text-[#FFD130] transition-transform ${
-                      act2Expanded ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
+                  {!act2Unlocked ? (
+                    <span className="inline-flex items-center gap-1 rounded-xl bg-black/40 px-2.5 py-1.5 text-xs font-extrabold text-[#A8B8B2]">
+                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                      Bloqueado
+                    </span>
+                  ) : (
+                    <>
+                      <div className="text-right tabular-nums">
+                        <p className="font-display text-3xl leading-none font-extrabold text-[#FFD130]">
+                          🎁 {displayAct2Presents}
+                        </p>
+                        <p className="mt-0.5 text-[11px] font-bold text-[#A8B8B2]">
+                          {myTeam.act2Status === 'completed' && myTeam.act2ElapsedMs !== null
+                            ? `✓ ${formatDuration(myTeam.act2ElapsedMs)}`
+                            : `${myTeam.act2Rank}º lugar`}
+                        </p>
+                      </div>
+                      <ChevronDown
+                        className={`h-5 w-5 text-[#FFD130] transition-transform ${
+                          act2Expanded ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </>
+                  )}
                 </div>
               </button>
 
-              {act2Expanded ? (
+              {act2Unlocked && act2Expanded ? (
                 <div className="space-y-3.5 border-t border-white/10 px-4 pt-4 pb-5">
                   {/* Counter Display */}
                   <div className="relative rounded-2xl border border-[#FFD130]/30 bg-black/30 px-4 py-5 text-center">
@@ -898,12 +921,15 @@ export function AthleteApp({ mode }: AthleteAppProps) {
               ) : null}
             </article>
 
-            {/* ---- ATO 3: COMPACT CARD (No expansion, tap to complete & stamp time) ---- */}
+            {/* ---- ATO 3: COMPACT CARD (Locked until Act 2 done) ---- */}
             <article
+              aria-disabled={!act3Unlocked}
               className={`rounded-2xl border p-4 transition-colors ${
-                myTeam.act3Status === 'completed'
-                  ? 'border-emerald-400/40 bg-emerald-950/35'
-                  : 'border-white/12 bg-[#092D26]/75'
+                !act3Unlocked
+                  ? 'border-white/10 bg-[#092D26]/35 opacity-55'
+                  : myTeam.act3Status === 'completed'
+                    ? 'border-emerald-400/40 bg-emerald-950/35'
+                    : 'border-white/12 bg-[#092D26]/75'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
@@ -915,11 +941,18 @@ export function AthleteApp({ mode }: AthleteAppProps) {
                     O Coração Cresceu
                   </h2>
                   <p className="mt-1 text-xs text-[#A8B8B2]">
-                    24 KB Swings · 18 Front Squats · 12 S2OH · 6 Burpees Over Bar
+                    {act3Unlocked
+                      ? '24 KB Swings · 18 Front Squats · 12 S2OH · 6 Burpees Over Bar'
+                      : 'Conclua o Ato 2 para liberar'}
                   </p>
                 </div>
 
-                {myTeam.act3Status === 'completed' ? (
+                {!act3Unlocked ? (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-black/40 px-2.5 py-1.5 text-xs font-extrabold text-[#A8B8B2]">
+                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                    Bloqueado
+                  </span>
+                ) : myTeam.act3Status === 'completed' ? (
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald-400/20 px-3 py-1.5 font-display text-2xl leading-none font-extrabold text-emerald-300 tabular-nums">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     {myTeam.act3ElapsedMs !== null ? formatDuration(myTeam.act3ElapsedMs) : 'OK'}
@@ -927,7 +960,7 @@ export function AthleteApp({ mode }: AthleteAppProps) {
                 ) : null}
               </div>
 
-              {myTeam.act3Status === 'pending' && !bonusStage ? (
+              {act3Unlocked && myTeam.act3Status === 'pending' && !bonusStage ? (
                 <button
                   type="button"
                   onClick={() => setConfirmStage('act3')}
@@ -938,6 +971,33 @@ export function AthleteApp({ mode }: AthleteAppProps) {
                 </button>
               ) : null}
             </article>
+
+            {/* ---- ATO 4: MYSTERIOUS LOCKED CARD (Only unlocked by Coach!) ---- */}
+            {!bonusStage ? (
+              <article
+                aria-disabled="true"
+                className="relative overflow-hidden rounded-2xl border border-[#E03E32]/40 bg-gradient-to-br from-[#190B0C]/90 via-[#100D0E]/90 to-[#081512]/90 p-4 select-none"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#E03E32] uppercase">
+                      Ato 4 • ???
+                    </span>
+                    <h2 className="font-display mt-0.5 text-3xl leading-none font-extrabold text-[#FFF4DB]/90">
+                      Mistério de Natal
+                    </h2>
+                    <p className="mt-1.5 text-xs font-medium text-[#A8B8B2]">
+                      A história ainda não acabou… Liberação exclusiva pelo Coach.
+                    </p>
+                  </div>
+
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#E03E32]/40 bg-[#BC362B]/20 px-3 py-1.5 text-xs font-extrabold text-[#FFD130]">
+                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                    Bloqueado
+                  </span>
+                </div>
+              </article>
+            ) : null}
           </>
         )}
       </main>
